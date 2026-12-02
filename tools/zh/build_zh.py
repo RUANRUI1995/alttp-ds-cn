@@ -189,18 +189,30 @@ def main():
     # around [A]/[B] prompts. They are >= kTextCommandStart_US but fall in
     # the EU "letter" range, so they render as glyphs; the USA atlas has
     # filled blocks there, which show up as red garbage in dialogue.
+    #
+    # 0x5b/0x5c/0x5d/0x5e are the circled A/B/X/Y button icons (ⒶⒷⓍⓎ) the
+    # translation uses in prompts like "press [X] to view the map". They are
+    # the single most important glyphs in those hints. The USA atlas has only
+    # filled placeholder blocks in these slots, so a plain font restore makes
+    # every button prompt show an empty box. Copy the pack's real icons back.
+    # 0x64/0x65 are the remaining CJK punctuation pieces used by dozens of
+    # messages; they are blank in the USA atlas and would render as gaps.
     pack_glyph, _ = inject_zh_assets.unpack_blocks(font)
     latin = bytearray(latin)
     for src, dst in ((0x60, FULLSTOP_SLOT), (0x61, 0x61), (0x62, 0x62),
-                     (0x67, 0x67), (0x68, 0x68)):
+                     (0x67, 0x67), (0x68, 0x68),
+                     (0x5b, 0x5b), (0x5c, 0x5c), (0x5d, 0x5d), (0x5e, 0x5e),
+                     (0x64, 0x64), (0x65, 0x65)):
         s, d = tile_no(src), tile_no(dst)
         for half in range(2):
             sr, dr = s + half * 16, d + half * 16
             latin[dr * 16:(dr + 1) * 16] = pack_glyph[sr * 16:(sr + 1) * 16]
 
     # The width block is kept from the pack (font[4100:]), so codes above the
-    # USA 99-entry table still advance 8px.
-    font = bytes(font[:4] + draw_brackets(bytes(latin)) + font[4100:])
+    # USA 99-entry table still advance 8px. do not draw square brackets here:
+    # 0x5b/0x5d are the Ⓐ/Ⓧ button icons in the translated dialogue, and
+    # overwriting them is what made every "press X" prompt an empty box.
+    font = bytes(font[:4] + bytes(latin) + font[4100:])
 
     dialogue = to_ascii_punctuation(dialogue)
     assets[inject_zh_assets.DIDX] = inject_zh_assets.pack_blocks([dialogue])
