@@ -8,12 +8,12 @@
 
 ## 简体中文汉化版
 
-本仓库的 [`zh-cn`](https://github.com/TSYYDS0222/alttp-ds-cn/tree/zh-cn) 分支是 [JimmyGlasscock/alttp-ds](https://github.com/JimmyGlasscock/alttp-ds) 的简体中文汉化：游戏逻辑原样保留，只替换对白文本、字库和界面标签。
+本仓库的 [`zh-cn`](https://github.com/RUANRUI1995/alttp-ds-cn/tree/zh-cn) 分支是 [JimmyGlasscock/alttp-ds](https://github.com/JimmyGlasscock/alttp-ds) 的简体中文汉化：游戏逻辑原样保留，只替换对白文本、字库和界面标签。
 
-- **只发布源码**：本仓库和 [Releases](https://github.com/TSYYDS0222/alttp-ds-cn/releases/latest) 都不提供编译好的 `.nds`，因为成品里内嵌了游戏数据。请自备美版 ROM 编译。
+- **只发布源码**：本仓库和 [Releases](https://github.com/RUANRUI1995/alttp-ds-cn/releases/latest) 都不提供编译好的 `.nds`，因为成品里内嵌了游戏数据。请自备美版 ROM 编译。
 - **已汉化**：全部对白与开场故事、设置菜单、按键说明、文件选择 / 复制 / 删除 / 改名界面、下屏装备栏（道具、瓶子、吊坠、水晶、心之碎片、钥匙）。
 - **保留英文**：改名界面的 `END` 按钮和拉丁字母表、数字 —— 受卡带原有字母网格限制，改动会挤乱整个页面。标点用英文 `,` `.`。
-- **自己编译**：`git clone -b zh-cn`（或下载 Releases 里的源码包），把美版 `zelda3.sfc` 放进 `vendor/zelda3/assets/`，然后 `python3 build.py`（devkitPro + libnds）。
+- **自己编译**：`git clone -b zh-cn https://github.com/RUANRUI1995/alttp-ds-cn.git`（或下载 Releases 里的源码包，已附带 `tools/zh/zh.bps`），把美版 `zelda3.sfc` 放进 `vendor/zelda3/assets/`，然后 `python3 build.py`（devkitPro + libnds）。
 - **汉化实现与踩坑记录**：[`tools/zh/README.md`](tools/zh/README.md)（字库块布局、字符码到字形的映射、UI 点阵字的烘焙方式）。
 - **字体与文本来源**：[frilxy/zelda-alttp-3ds-cn](https://github.com/frilxy/zelda-alttp-3ds-cn)（3DS 汉化包 `zh.bps`），汉化作者 [sxunix/zelda3](https://github.com/sxunix/zelda3)。
 
@@ -98,7 +98,7 @@ You can remap the controls however you like in the settings menu.
 This Chinese branch vendors the zelda3 sources directly, so no submodule checkout is needed:
 
 ```sh
-git clone -b zh-cn https://github.com/TSYYDS0222/alttp-ds-cn.git
+git clone -b zh-cn https://github.com/RUANRUI1995/alttp-ds-cn.git
 cd alttp-ds-cn
 ```
 
@@ -130,7 +130,7 @@ This branch adds a Simplified Chinese translation; see `tools/zh/README.md` for 
 python3 tools/zh/build_zh.py --rom path/to/zelda3.sfc
 ```
 
-`tools/zh/zh.bps` (the translated dialogue and font pack) is **not committed**: download it from the [frilxy/zelda-alttp-3ds-cn](https://github.com/frilxy/zelda-alttp-3ds-cn) releases and put it in `tools/zh/` before building. The ROM and all extracted assets are likewise not in this repository.
+`tools/zh/zh.bps` (the translated dialogue and font pack) is **not committed**: the source ZIP attached to the release includes it, but a plain `git clone` does not — download it from the [frilxy/zelda-alttp-3ds-cn](https://github.com/frilxy/zelda-alttp-3ds-cn) releases and put it in `tools/zh/` before building. The ROM and all extracted assets are likewise not in this repository.
 
 ## Saves
 
